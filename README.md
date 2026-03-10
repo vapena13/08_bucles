@@ -5,7 +5,15 @@ Universidad Nacional de Colombia
 
 Autora: Viviana Andrea Peña González  
 
---
+---
+
+## Descripción
+
+Este repositorio contiene el desarrollo del taller sobre **bucles y estructuras de control de flujo** utilizando el lenguaje de programación **R**. El objetivo del ejercicio es comprender cómo automatizar tareas repetitivas y cómo aplicar decisiones lógicas dentro de un programa mediante el uso de ciclos y condiciones.
+
+El taller incluye dos aplicaciones prácticas relacionadas con el análisis de datos ambientales y territoriales.
+
+---
 
 ## Ejercicios desarrollados
 
