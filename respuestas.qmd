@@ -1,0 +1,175 @@
+---
+title: "Tarea – Bucles y control de flujo"
+author: "Viviana Andrea Peña González"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+    theme: cosmo
+    fontsize: 12pt
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+    papersize: letter
+engine: knitr
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Introducción
+
+En este taller se exploran las estructuras de control utilizadas para automatizar procesos y tomar decisiones dentro de un programa. En particular se trabajan los ciclos for, los ciclos while y las declaraciones condicionales if-else.
+
+---
+
+# Ejercicio 1. Clasificación de fincas según altitud
+
+En este ejercicio se clasifica un conjunto de fincas dependiendo de su altitud. El café de especialidad se produce entre 1700 y 2200 metros sobre el nivel del mar, por lo que se utiliza esta condición para separar las fincas en dos grupos.
+
+```{r}
+# colección de altitudes
+
+altitudes_fincas <- c(1350, 1750, 1900, 2300, 1600, 2100)
+
+# contadores
+
+conteo_especial <- 0
+conteo_tradicional <- 0
+
+# colecciones vacías
+
+fincas_especiales <- c()
+fincas_tradicionales <- c()
+
+# ciclo for
+
+for (altitud in altitudes_fincas) {
+
+  if (altitud >= 1700 && altitud <= 2200) {
+
+    fincas_especiales <- c(fincas_especiales, altitud)
+    conteo_especial <- conteo_especial + 1
+
+  } else {
+
+    fincas_tradicionales <- c(fincas_tradicionales, altitud)
+    conteo_tradicional <- conteo_tradicional + 1
+
+  }
+
+}
+
+cat("---- Reporte de Clasificación ----\n")
+cat("Fincas aptas para café especial:", conteo_especial, "\n")
+cat("Altitudes:", fincas_especiales, "\n\n")
+
+cat("Fincas para café tradicional:", conteo_tradicional, "\n")
+cat("Altitudes:", fincas_tradicionales, "\n")
+```
+
+El ciclo for permite recorrer uno a uno los valores del vector de altitudes y aplicar la misma regla de clasificación. Cada altitud se evalúa con una condición lógica que verifica si se encuentra dentro del rango adecuado para café de especialidad.
+
+Si la altitud cumple la condición, se guarda en la colección de fincas especiales y se incrementa el contador correspondiente. En caso contrario, se clasifica como finca de café tradicional.
+
+::: {.callout-important}
+En la ejecución del código se clasificaron tres fincas como aptas para café de especialidad, con altitudes de **1750, 1900 y 2100 msnm**. Las otras tres fincas fueron clasificadas como aptas para café tradicional, con altitudes de **1350, 2300 y 1600 msnm**.
+:::
+
+::: {.callout-note}
+
+## Sobre el ejercicio 1(Indentación y Bloques)
+### Si estuvieras desarrollando el código en Python ¿cómo sabe el computador qué instrucciones pertenecen dentro del ciclo for, cuáles pertenecen al if, y cuáles deben ejecutarse solo al final del programa?
+
+En Python el computador determina qué instrucciones pertenecen a un ciclo o a una estructura condicional a través de la indentación del código. Las líneas que se encuentran desplazadas hacia la derecha con espacios o tabulaciones se consideran parte del mismo bloque lógico.
+
+Esto es importante porque si una instrucción no está correctamente indentada, Python no podrá interpretar la estructura del programa y generará un error de sintaxis. 
+
+### ¿Qué diferencia estructural existe frente a cómo lo resolverías en R o Julia?
+
+En el ciclo **while** del ejercicio de monitoreo, la condición de ejecución depende de la `variable lectura_actual`. Si se olvida incrementar esta variable dentro del ciclo, la condición `lectura_actual < max_lecturas` siempre permanecerá verdadera.
+
+Como consecuencia, el ciclo se ejecutaría en bucle sin detenerse. Esto produciría un consumo continuo de recursos de procesamiento y memoria, o  bloquear la ejecución del programa.
+
+Este problema no ocurre con los ciclos `for`, porque en ese tipo de estructura el número de iteraciones está definido al inicio. El ciclo recorre una colección específica o un rango determinado, por lo que la maquina sabe exactamente cuándo debe terminar.
+
+:::
+
+# Ejercicio 2. Monitoreo de sensores (ciclo while y control de flujo)
+Este ejercicio simula una estación hidrológica que toma mediciones continuas del nivel del río. El sistema se detiene si el nivel del agua supera el umbral de alerta definido. 
+
+```{r}
+nivel_alerta <- 8.5
+max_lecturas <- 12
+lectura_actual <- 0
+
+alerta_inundacion <- FALSE
+
+cat("---- Monitoreo del nivel del río ----\n")
+
+while (lectura_actual < max_lecturas) {
+
+  nivel_rio <- runif(1, min = 5.0, max = 9.0)
+
+  lectura_actual <- lectura_actual + 1
+
+  cat("Lectura", lectura_actual, ":",
+      sprintf("%.2f", nivel_rio), "metros\n")
+
+  if (nivel_rio >= nivel_alerta) {
+
+    alerta_inundacion <- TRUE
+
+    cat("¡¡ALERTA ROJA!! Posible desbordamiento\n")
+
+    break
+
+  }
+
+}
+
+if (!alerta_inundacion) {
+
+  cat("\nMonitoreo finalizado. Niveles estables.\n")
+
+}
+```
+
+::: {.callout-important}
+Durante la ejecución del algoritmo se generaron varias lecturas simuladas del nivel del río. En la lectura número 7 el nivel del agua alcanzó 8.62 metros, superando el umbral de alerta de 8.5 metros. En ese momento el sistema activó una alerta de posible desbordamiento y detuvo el ciclo de monitoreo.
+:::
+::: {.callout-note}
+
+## Sobre el ejercicio 2
+
+### En el ciclo while de la simulación del río, ¿qué sucedería exactamente con la memoria y la ejecución del programa si olvidas incluir la instrucción que incrementa la variable lectura_actual en 1? 
+
+En el ciclo while del ejercicio de monitoreo, la condición de ejecución depende de la variable lectura_actual. Si se olvida incrementar esta variable dentro del ciclo, la condición lectura_actual < max_lecturas siempre permanecerá verdadera.Es decir, el ciclo se ejecutaría indefinidamente generando nuevas lecturas sin detenerse. Esto produciría un consumo continuo de recursos de procesamiento y memoria, y en algunos casos podría bloquear la ejecución del programa.
+
+### ¿Por qué este riesgo no existe al usar un ciclo for?
+Este problema no ocurre con los ciclos for, porque en ese tipo de estructura el número de iteraciones está definido desde el inicio. El ciclo recorre una colección específica o un rango numérico determinado, por lo que el lenguaje sabe exactamente cuándo debe terminar. 
+:::
+
+
+:::{.callout-note}
+
+## Pregunta General (Operadores Lógicos)
+
+### Si estás programando en R o Julia, explica detalladamente por qué es peligroso usar el operador doble (&&) cuando intentas filtrar un vector completo de altitudes, y por qué en ese caso específico debes usar el operador sencillo (& o .&).
+
+En R existen dos tipos de operadores lógicos para evaluar condiciones: los operadores dobles (&& y ||) y los operadores sencillos (& y |). Los operadores dobles están diseñados para evaluar una sola condición lógica dentro de estructuras como if.
+
+Cuando se utilizan con vectores completos, el programa intenta convertir múltiples valores en una sola expresión lógica, lo que produce errores o resultados incorrectos.
+
+Por esta razón, cuando se necesita filtrar un vector completo de datos se deben utilizar los operadores sencillos. Estos operadores trabajan de forma vectorizada, evaluando cada elemento de la colección y generando un nuevo vector lógico que puede utilizarse posteriormente para filtrar datos.
+
+:::
+
+
+# Conclusión
+
+Los ejercicios permitieron comprender el uso de variables, colecciones y manejo de texto en R dentro de un contexto geoespacial. También se evidenció la importancia de la limpieza de datos antes de realizar procesos de integración, como uniones de tablas basadas en nombres de lugares.
+
